@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude 101 — 완벽 가이드</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;color:#e8e8e8;font-family:'Inter',-apple-system,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 24px}
+.badge{border:1px solid #2a2a2a;border-radius:999px;padding:5px 16px;font-size:13px;color:#888;margin-bottom:28px;display:inline-block}
+h1{font-size:clamp(32px,6vw,60px);font-weight:800;letter-spacing:-.03em;text-align:center;line-height:1.1;margin-bottom:16px}
+.sub{font-size:17px;color:#888;text-align:center;margin-bottom:56px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%;max-width:700px}
+.card{background:#111;border:1px solid #2a2a2a;border-radius:14px;padding:32px 28px;text-decoration:none;color:inherit;transition:border-color .2s,transform .15s;display:block}
+.card:hover{border-color:#fff;transform:translateY(-3px)}
+.card-tag{font-size:11px;font-weight:700;letter-spacing:.1em;color:#888;margin-bottom:10px;text-transform:uppercase}
+.card h2{font-size:22px;font-weight:700;margin-bottom:10px}
+.card p{font-size:14px;color:#888;line-height:1.6}
+.card-arrow{font-size:20px;margin-top:18px;display:block;color:#555}
+.card:hover .card-arrow{color:#fff}
+footer{margin-top:56px;font-size:13px;color:#555;text-align:center}
+@media(max-width:520px){.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+  <div class="badge">2026년 2월 기준 최신판</div>
+  <h1>Claude 101</h1>
+  <p class="sub">Anthropic Claude 완벽 가이드 시리즈</p>
+
+  <div class="cards">
+    <a href="claude-code-101.html" class="card">
+      <div class="card-tag">CLI · Web · Desktop · Remote</div>
+      <h2>Claude Code 101</h2>
+      <p>터미널 기반 AI 코딩 어시스턴트. 설치부터 전문가 자동화까지 15개 챕터 완전 정복.</p>
+      <span class="card-arrow">→</span>
+    </a>
+    <a href="claude-cowork-101.html" class="card">
+      <div class="card-tag">파일 · 문서 · Notion · 자동화</div>
+      <h2>Claude Cowork 101</h2>
+      <p>코딩 없는 AI 업무 자동화 도구. 파일 정리부터 Notion 연동까지 13개 챕터 완전 정복.</p>
+      <span class="card-arrow">→</span>
+    </a>
+  </div>
+
+  <footer>Anthropic Claude · 2026 · <a href="https://claude.ai" target="_blank" style="color:#555;text-decoration:underline">claude.ai</a></footer>
+</body>
+</html>

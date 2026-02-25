@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Cowork 101 — 완벽 사용 가이드</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #000000;
+  --bg-card: #111111;
+  --bg-code: #161616;
+  --bg-hover: #1a1a1a;
+  --text: #e8e8e8;
+  --text-dim: #888888;
+  --text-code: #cccccc;
+  --accent: #ffffff;
+  --accent-light: #cccccc;
+  --accent-glow: rgba(255,255,255,.06);
+  --border: #2a2a2a;
+  --green: #4ade80;
+  --red: #f87171;
+  --yellow: #fbbf24;
+  --blue: #60a5fa;
+  --teal: #2dd4bf;
+  --purple: #a78bfa;
+  --orange: #fb923c;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --font: 'Inter', -apple-system, sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+  --max-w: 960px;
+}
+[data-theme="light"] {
+  --bg: #ffffff; --bg-card: #f5f5f5; --bg-code: #efefef; --bg-hover: #e8e8e8;
+  --text: #111111; --text-dim: #555555; --text-code: #333333;
+  --accent: #000000; --accent-light: #333333; --accent-glow: rgba(0,0,0,.06);
+  --border: #dddddd;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.7;font-size:16px}
+a{color:inherit;text-decoration:none}
+
+.top-bar{position:sticky;top:0;z-index:100;border-bottom:1px solid var(--border);background:var(--bg);backdrop-filter:blur(12px)}
+.top-bar-inner{max-width:var(--max-w);margin:0 auto;padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:700;font-size:18px;letter-spacing:-.4px;color:var(--accent)}
+.top-bar-actions{display:flex;align-items:center;gap:8px}
+.icon-btn{background:none;border:1px solid var(--border);color:var(--text);border-radius:var(--radius-sm);padding:6px 10px;cursor:pointer;font-size:14px;transition:background .2s}
+.icon-btn:hover{background:var(--bg-hover)}
+
+.hero{text-align:center;padding:80px 24px 64px;max-width:var(--max-w);margin:0 auto}
+.hero-badge{display:inline-block;border:1px solid var(--border);border-radius:999px;padding:5px 16px;font-size:13px;color:var(--text-dim);margin-bottom:24px}
+.hero h1{font-size:clamp(36px,6vw,64px);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-bottom:16px;color:var(--accent)}
+.hero-sub{font-size:18px;color:var(--text-dim);margin-bottom:8px}
+.hero-desc{font-size:15px;color:var(--text-dim);margin-bottom:40px}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:var(--accent);color:var(--bg);border:none;border-radius:var(--radius-sm);padding:12px 24px;font-size:15px;font-weight:600;cursor:pointer;font-family:var(--font);transition:opacity .2s}
+.btn-primary:hover{opacity:.85}
+.btn-ghost{background:none;color:var(--text);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 24px;font-size:15px;font-weight:500;cursor:pointer;font-family:var(--font);transition:background .2s}
+.btn-ghost:hover{background:var(--bg-hover)}
+
+.container{max-width:var(--max-w);margin:0 auto;padding:0 24px}
+
+.toc-section{padding:48px 0 64px;border-top:1px solid var(--border)}
+.toc-section h2{text-align:center;font-size:22px;font-weight:700;margin-bottom:24px}
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.toc-item{display:flex;align-items:center;gap:10px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 16px;font-size:14px;font-weight:500;color:var(--text);transition:background .2s,border-color .2s;cursor:pointer}
+.toc-item:hover{background:var(--bg-hover);border-color:var(--teal)}
+.toc-num{font-size:12px;color:var(--text-dim);font-weight:600;min-width:22px}
+
+.section{padding:64px 0;border-top:1px solid var(--border)}
+.section-header{display:flex;align-items:baseline;gap:16px;margin-bottom:32px;padding-bottom:16px;border-bottom:1px solid var(--border)}
+.section-num{font-size:14px;color:var(--text-dim);font-weight:600;min-width:28px}
+.section-header h2{font-size:28px;font-weight:700;letter-spacing:-.02em}
+.section p{color:var(--text-dim);font-size:15px;line-height:1.8;margin-bottom:16px}
+.section p:last-child{margin-bottom:0}
+.section h3{font-size:17px;font-weight:600;color:var(--text);margin:28px 0 12px}
+
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:20px 0}
+.card-grid-2{grid-template-columns:repeat(2,1fr)}
+.card-grid-3{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
+.card-tag{font-size:11px;color:var(--text-dim);font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.card h3{font-size:17px;font-weight:700;margin-bottom:8px;margin-top:0}
+.card p{font-size:13px;color:var(--text-dim);line-height:1.6}
+.card code{display:inline-block;background:var(--bg-code);padding:4px 10px;border-radius:var(--radius-sm);font-family:var(--mono);font-size:12px;color:var(--text-code);margin-top:10px}
+
+pre{background:var(--bg-code);border:1px solid var(--border);border-radius:var(--radius);padding:20px;overflow-x:auto;margin:12px 0}
+pre code{font-family:var(--mono);font-size:13px;color:var(--text-code);background:none;padding:0;line-height:1.7}
+code{font-family:var(--mono);font-size:13px;background:var(--bg-code);padding:2px 7px;border-radius:4px;color:var(--text-code)}
+
+.table-wrap{overflow-x:auto;margin:16px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{background:var(--bg-card);color:var(--text);font-weight:600;padding:10px 14px;border:1px solid var(--border);text-align:left}
+td{padding:10px 14px;border:1px solid var(--border);color:var(--text-dim);vertical-align:top}
+tr:hover td{background:var(--bg-hover)}
+
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600}
+.badge-green{background:rgba(74,222,128,.12);color:var(--green)}
+.badge-red{background:rgba(248,113,113,.12);color:var(--red)}
+.badge-yellow{background:rgba(251,191,36,.12);color:var(--yellow)}
+.badge-blue{background:rgba(96,165,250,.12);color:var(--blue)}
+.badge-teal{background:rgba(45,212,191,.12);color:var(--teal)}
+
+.info-box{background:var(--bg-card);border:1px solid var(--border);border-left:3px solid var(--yellow);border-radius:var(--radius);padding:16px 20px;margin:20px 0;font-size:14px;color:var(--text-dim);line-height:1.7}
+.info-box.green{border-left-color:var(--green)}
+.info-box.blue{border-left-color:var(--blue)}
+.info-box.teal{border-left-color:var(--teal)}
+.info-box.red{border-left-color:var(--red)}
+.info-box strong{color:var(--text);display:block;margin-bottom:4px}
+
+.steps{display:flex;flex-direction:column;gap:0;margin:20px 0}
+.step{display:flex;gap:16px;padding:20px 0;border-bottom:1px solid var(--border)}
+.step:last-child{border-bottom:none}
+.step-num{display:flex;align-items:center;justify-content:center;min-width:32px;height:32px;border-radius:50%;background:var(--bg-card);border:1px solid var(--border);font-size:13px;font-weight:700;color:var(--text);flex-shrink:0;margin-top:2px}
+.step-body h4{font-size:16px;font-weight:600;margin-bottom:6px}
+.step-body p{font-size:14px;color:var(--text-dim);margin-bottom:0}
+
+.level-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}
+.level-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;position:relative;overflow:hidden}
+.level-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.level-card.l1::before{background:var(--green)}
+.level-card.l2::before{background:var(--teal)}
+.level-card.l3::before{background:var(--yellow)}
+.level-card.l4::before{background:var(--orange)}
+.level-label{font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--text-dim);margin-bottom:8px}
+.level-card h3{font-size:20px;font-weight:700;margin-bottom:6px;margin-top:0}
+.level-card .weeks{font-size:13px;color:var(--text-dim);margin-bottom:12px}
+.level-card ul{list-style:none;font-size:13px;color:var(--text-dim);display:flex;flex-direction:column;gap:5px}
+.level-card ul li::before{content:'→ ';color:var(--text-dim)}
+
+.scenario{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;margin-bottom:12px;display:grid;grid-template-columns:140px 1fr auto;gap:20px;align-items:center}
+.scenario-role{font-size:15px;font-weight:700;color:var(--text)}
+.scenario-role span{display:block;font-size:12px;color:var(--text-dim);font-weight:400;margin-top:2px}
+.scenario-req{font-size:14px;color:var(--text-dim);font-style:italic;border-left:2px solid var(--border);padding-left:16px}
+.scenario-result{font-size:13px;color:var(--teal);font-weight:600;text-align:right;min-width:160px;white-space:nowrap}
+
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.feature-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
+.feature-icon{font-size:28px;margin-bottom:10px}
+.feature-card h3{font-size:15px;font-weight:700;margin-bottom:6px;margin-top:0}
+.feature-card p{font-size:13px;color:var(--text-dim);line-height:1.6}
+
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.compare-box{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 20px}
+.compare-box.bad{border-top:2px solid var(--red)}
+.compare-box.good{border-top:2px solid var(--green)}
+.compare-label{font-size:12px;font-weight:600;margin-bottom:10px}
+.compare-box.bad .compare-label{color:var(--red)}
+.compare-box.good .compare-label{color:var(--green)}
+.compare-box p{font-size:14px;color:var(--text-dim);font-style:italic}
+
+.faq-list{display:flex;flex-direction:column;gap:8px;margin:20px 0}
+.faq-item{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.faq-q{padding:16px 20px;font-size:15px;font-weight:500;cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:background .2s}
+.faq-q:hover{background:var(--bg-hover)}
+.faq-q::after{content:'＋';font-size:18px;color:var(--text-dim);transition:transform .2s}
+.faq-item.open .faq-q::after{transform:rotate(45deg)}
+.faq-a{display:none;padding:0 20px 16px;font-size:14px;color:var(--text-dim);line-height:1.8}
+.faq-item.open .faq-a{display:block}
+
+footer{border-top:1px solid var(--border);padding:40px 24px;text-align:center;color:var(--text-dim);font-size:14px}
+footer a{color:var(--text-dim);text-decoration:underline}
+
+@media(max-width:768px){
+  .card-grid-3,.card-grid-2,.level-grid,.feature-grid{grid-template-columns:1fr 1fr}
+  .compare-grid{grid-template-columns:1fr}
+  .scenario{grid-template-columns:1fr;gap:8px}
+  .scenario-result{text-align:left;white-space:normal}
+}
+@media(max-width:480px){
+  .card-grid-3,.card-grid-2,.level-grid,.feature-grid,.toc-grid{grid-template-columns:1fr}
+  .hero h1{font-size:36px}
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<nav class="top-bar">
+  <div class="top-bar-inner">
+    <a href="#" class="logo">Claude Cowork 101</a>
+    <div class="top-bar-actions">
+      <button class="icon-btn" id="themeBtn" title="테마 전환">🌙</button>
+      <a href="claude-code-101.html"><button class="icon-btn">Claude Code 101 →</button></a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">2026년 2월 기준 최신판</div>
+  <h1>Claude Cowork<br>완벽 가이드 101</h1>
+  <p class="hero-sub">파일 관리 · 문서 생성 · 웹 조사 · Notion 연동 · 자동화</p>
+  <p class="hero-desc">코딩 없이, 채팅 한 줄로 — 비개발자를 위한 AI 업무 자동화</p>
+  <div class="hero-btns">
+    <button class="btn-primary" onclick="document.getElementById('toc').scrollIntoView({behavior:'smooth'})">가이드 시작하기</button>
+    <a href="https://claude.ai/download" target="_blank"><button class="btn-ghost">앱 다운로드 ↗</button></a>
+  </div>
+</div>
+
+<!-- TOC -->
+<section class="toc-section" id="toc">
+  <div class="container">
+    <h2>목차</h2>
+    <div class="toc-grid">
+      <a href="#s1" class="toc-item"><span class="toc-num">01</span>Claude Cowork란?</a>
+      <a href="#s2" class="toc-item"><span class="toc-num">02</span>Code vs Cowork 비교</a>
+      <a href="#s3" class="toc-item"><span class="toc-num">03</span>설치 & 시작하기</a>
+      <a href="#s4" class="toc-item"><span class="toc-num">04</span>주요 기능 6가지</a>
+      <a href="#s5" class="toc-item"><span class="toc-num">05</span>학습 로드맵</a>
+      <a href="#s6" class="toc-item"><span class="toc-num">06</span>파일 & 폴더 작업</a>
+      <a href="#s7" class="toc-item"><span class="toc-num">07</span>문서 생성 가이드</a>
+      <a href="#s8" class="toc-item"><span class="toc-num">08</span>웹 조사 & 자동화</a>
+      <a href="#s9" class="toc-item"><span class="toc-num">09</span>Notion 연동</a>
+      <a href="#s10" class="toc-item"><span class="toc-num">10</span>스킬 & 플러그인</a>
+      <a href="#s11" class="toc-item"><span class="toc-num">11</span>실전 시나리오</a>
+      <a href="#s12" class="toc-item"><span class="toc-num">12</span>핵심 팁 & 실수</a>
+      <a href="#s13" class="toc-item"><span class="toc-num">13</span>FAQ</a>
+    </div>
+  </div>
+</section>
+
+<!-- S1 -->
+<section class="section" id="s1">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2>Claude Cowork란?</h2>
+    </div>
+    <p>Claude Cowork는 <strong>비개발자를 위한 Claude 데스크탑 앱</strong>입니다. 터미널이나 코드 없이, 대화창에서 내 컴퓨터 파일에 직접 접근해 문서 작성·파일 정리·웹 조사·Notion 연동 등의 업무를 자동화합니다.</p>
+    <p>Claude Code가 개발자용 코딩 도구라면, Cowork는 <em>기획자·마케터·운영팀·관리자</em> 등 누구나 쓸 수 있는 AI 업무 파트너입니다.</p>
+
+    <div class="feature-grid" style="margin-top:28px">
+      <div class="feature-card">
+        <div class="feature-icon">💬</div>
+        <h3>채팅으로 지시</h3>
+        <p>코딩 지식 불필요. 일상 언어로 "이 파일들 정리해줘"처럼 말하면 됨</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📂</div>
+        <h3>내 폴더에 직접 접근</h3>
+        <p>내 컴퓨터 폴더를 선택하면 Claude가 파일을 직접 읽고 수정·저장</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔌</div>
+        <h3>외부 서비스 연동</h3>
+        <p>Notion, Google Drive 등 업무 도구와 직접 연결해 작업 자동화</p>
+      </div>
+    </div>
+
+    <div class="info-box teal" style="margin-top:8px">
+      <strong>🎯 이런 분께 추천합니다</strong>
+      코딩을 전혀 모르지만 반복 업무를 자동화하고 싶은 분 / 문서 작성·파일 정리에 시간을 많이 쓰는 분 / Notion이나 Google Drive를 업무에 활용하는 분
+    </div>
+  </div>
+</section>
+
+<!-- S2 -->
+<section class="section" id="s2">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2>Claude Code vs Claude Cowork</h2>
+    </div>
+    <p>두 제품은 같은 Claude AI를 기반으로 하지만, 대상과 사용 방식이 다릅니다.</p>
+
+    <div class="table-wrap" style="margin-top:20px">
+      <table>
+        <thead>
+          <tr>
+            <th>구분</th>
+            <th>Claude Code</th>
+            <th>Claude Cowork</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>주 대상</strong></td>
+            <td>개발자 · 기술 사용자</td>
+            <td>비개발자 · 업무 사용자</td>
+          </tr>
+          <tr>
+            <td><strong>인터페이스</strong></td>
+            <td>터미널 (명령창)</td>
+            <td>데스크탑 GUI 앱</td>
+          </tr>
+          <tr>
+            <td><strong>주요 작업</strong></td>
+            <td>코드 작성 · 디버깅 · 배포</td>
+            <td>파일 정리 · 문서 작성 · 조사</td>
+          </tr>
+          <tr>
+            <td><strong>사전 지식</strong></td>
+            <td>터미널 기초 필요</td>
+            <td>불필요 — 채팅으로 시작</td>
+          </tr>
+          <tr>
+            <td><strong>파일 접근</strong></td>
+            <td>프로젝트 코드 파일</td>
+            <td>내 컴퓨터 모든 폴더</td>
+          </tr>
+          <tr>
+            <td><strong>주요 산출물</strong></td>
+            <td>코드 · Git 커밋 · PR</td>
+            <td>Word · PDF · PPT · 정리된 폴더</td>
+          </tr>
+          <tr>
+            <td><strong>외부 연동</strong></td>
+            <td>GitHub · CI/CD · DB</td>
+            <td>Notion · Google Drive · 웹</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="info-box green">
+      <strong>💡 둘 다 써도 됩니다</strong>
+      Claude Code와 Cowork는 상호 보완적입니다. 개발자라면 Code로 코딩하고, Cowork로 문서·보고서를 작성하는 식으로 함께 활용할 수 있습니다.
+    </div>
+  </div>
+</section>
+
+<!-- S3 -->
+<section class="section" id="s3">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2>설치 & 시작하기</h2>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h4>Claude 데스크탑 앱 다운로드</h4>
+          <p><a href="https://claude.ai/download" target="_blank" style="color:var(--teal)">claude.ai/download</a> 에서 운영체제에 맞는 앱을 다운로드하고 설치합니다. macOS · Windows 지원.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h4>Claude 계정으로 로그인</h4>
+          <p>앱 실행 후 claude.ai 계정으로 로그인합니다. Pro 이상 플랜에서 Cowork 기능이 활성화됩니다.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h4>Cowork 모드 진입</h4>
+          <p>앱 내에서 <strong>Cowork</strong> 탭 또는 모드로 전환합니다. 처음엔 폴더 선택을 요청합니다.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <h4>작업 폴더 선택 (마운트)</h4>
+          <p>Claude가 접근할 내 컴퓨터 폴더를 선택합니다. 이 폴더 안의 파일을 Claude가 직접 읽고 수정할 수 있습니다.</p>
+          <div class="info-box" style="margin-top:10px">
+            <strong>🔒 보안 안내</strong>
+            선택한 폴더 밖에는 Claude가 접근하지 못합니다. 민감한 개인정보가 없는 업무 폴더를 선택하세요.
+          </div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-body">
+          <h4>첫 번째 질문 입력</h4>
+          <p>채팅창에 입력합니다:</p>
+          <pre><code>이 폴더에 어떤 파일들이 있는지 요약해줘</code></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- S4 -->
+<section class="section" id="s4">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2>주요 기능 6가지</h2>
+    </div>
+
+    <div class="feature-grid">
+      <div class="feature-card" style="border-top:2px solid var(--teal)">
+        <div class="feature-icon">📂</div>
+        <h3>파일 & 폴더 직접 접근</h3>
+        <p>선택한 폴더의 파일을 읽고, 수정하고, 새로 생성하고, 이동·분류합니다. "Downloads 정리해줘"처럼 지시하면 됩니다.</p>
+      </div>
+      <div class="feature-card" style="border-top:2px solid var(--blue)">
+        <div class="feature-icon">📄</div>
+        <h3>문서 자동 생성</h3>
+        <p>Word (.docx), PDF, PowerPoint (.pptx), Excel (.xlsx) 등 전문 문서를 채팅 한 줄로 자동 완성합니다.</p>
+      </div>
+      <div class="feature-card" style="border-top:2px solid var(--green)">
+        <div class="feature-icon">🌐</div>
+        <h3>웹 검색 & 조사</h3>
+        <p>전 세계 웹을 검색해 정보를 수집하고 요약·정리합니다. 경쟁사 조사, 시장 분석, 뉴스 모니터링 등.</p>
+      </div>
+      <div class="feature-card" style="border-top:2px solid var(--purple)">
+        <div class="feature-icon">🔔</div>
+        <h3>Notion 연동</h3>
+        <p>Notion 페이지를 읽고, 새 페이지를 만들고, 데이터베이스에 항목을 추가합니다. 회의록·업무 기록 자동화.</p>
+      </div>
+      <div class="feature-card" style="border-top:2px solid var(--yellow)">
+        <div class="feature-icon">🧩</div>
+        <h3>스킬 & 플러그인</h3>
+        <p>반복 업무를 워크플로우로 자동화하는 스킬을 만들고, 마켓플레이스에서 플러그인을 설치해 기능을 확장합니다.</p>
+      </div>
+      <div class="feature-card" style="border-top:2px solid var(--orange)">
+        <div class="feature-icon">🗓️</div>
+        <h3>스케줄 자동화</h3>
+        <p>정해진 시간에 작업을 자동 실행하는 스케줄을 설정합니다. 주간 리포트 자동 생성, 정기 파일 정리 등.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- S5 -->
+<section class="section" id="s5">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <h2>학습 로드맵</h2>
+    </div>
+    <p>완전 초보자부터 업무 자동화 전문가까지, 4단계 성장 로드맵입니다.</p>
+
+    <div class="level-grid" style="margin-top:20px">
+      <div class="level-card l1">
+        <div class="level-label">LEVEL 01</div>
+        <h3>입문</h3>
+        <div class="weeks">⏱ 1주</div>
+        <ul>
+          <li>앱 설치 & 로그인</li>
+          <li>폴더 선택 (마운트)</li>
+          <li>파일 목록 요약 요청</li>
+          <li>문서 1개 요약 실습</li>
+          <li>간단한 텍스트 파일 생성</li>
+        </ul>
+      </div>
+      <div class="level-card l2">
+        <div class="level-label">LEVEL 02</div>
+        <h3>초급</h3>
+        <div class="weeks">⏱ 2~3주</div>
+        <ul>
+          <li>Word 문서 초안 생성</li>
+          <li>Excel 데이터 정리</li>
+          <li>폴더 파일 자동 분류</li>
+          <li>PPT 슬라이드 제작</li>
+          <li>여러 파일 비교·요약</li>
+        </ul>
+      </div>
+      <div class="level-card l3">
+        <div class="level-label">LEVEL 03</div>
+        <h3>중급</h3>
+        <div class="weeks">⏱ 1~2개월</div>
+        <ul>
+          <li>웹 검색 시장조사</li>
+          <li>Notion 연동 설정</li>
+          <li>스킬(Skills) 제작</li>
+          <li>Google Drive 검색</li>
+          <li>조사→보고서 자동 변환</li>
+        </ul>
+      </div>
+      <div class="level-card l4">
+        <div class="level-label">LEVEL 04</div>
+        <h3>전문가</h3>
+        <div class="weeks">⏱ 2개월+</div>
+        <ul>
+          <li>스케줄 자동화 설정</li>
+          <li>MCP 서버 연결 확장</li>
+          <li>멀티 파일 배치 처리</li>
+          <li>팀 공유 스킬 구축</li>
+          <li>플러그인 마켓 활용</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- S6 -->
+<section class="section" id="s6">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <h2>파일 & 폴더 작업</h2>
+    </div>
+    <p>Cowork의 가장 기본 기능입니다. 폴더를 선택(마운트)하면 Claude가 그 안의 파일을 직접 읽고 처리합니다.</p>
+
+    <h3>파일 읽기 & 요약</h3>
+    <div class="compare-grid">
+      <div class="compare-box bad">
+        <div class="compare-label">❌ 너무 막연</div>
+        <p>"파일 분석해줘"</p>
+      </div>
+      <div class="compare-box good">
+        <div class="compare-label">✅ 구체적</div>
+        <p>"2025년 4분기 실적 보고서 읽고 핵심 수치 3가지만 요약해줘"</p>
+      </div>
+    </div>
+
+    <h3>파일 분류 & 정리</h3>
+    <pre><code>Downloads 폴더에 있는 파일들을 연도별·파일 종류별로 하위 폴더 만들어서 정리해줘.
+이미지, 문서, 영상으로 나눠줘.</code></pre>
+
+    <h3>파일 일괄 변환</h3>
+    <pre><code>이 폴더 안에 있는 모든 .txt 파일을 읽고,
+각 파일마다 요약본을 만들어서 summary_원본파일명.md 로 저장해줘</code></pre>
+
+    <h3>파일 검색</h3>
+    <pre><code>"2025년 계약"이라는 단어가 들어간 파일들 찾아서 목록 만들어줘</code></pre>
+
+    <div class="info-box teal">
+      <strong>💡 대용량 폴더 처리 팁</strong>
+      수백 개 파일이 있는 폴더는 범위를 좁혀서 지시하세요. "올해 파일만", "특정 확장자만" 처럼 조건을 구체화하면 훨씬 빠르고 정확하게 처리됩니다.
+    </div>
+  </div>
+</section>
+
+<!-- S7 -->
+<section class="section" id="s7">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">07</span>
+      <h2>문서 생성 가이드</h2>
+    </div>
+    <p>Cowork의 핵심 기능 중 하나입니다. Word, PPT, Excel, PDF를 채팅 한 줄로 만들 수 있습니다.</p>
+
+    <h3>지원 문서 형식</h3>
+    <div class="card-grid" style="grid-template-columns:repeat(auto-fill,minmax(160px,1fr))">
+      <div class="card">
+        <div class="card-tag">WORD</div>
+        <h3>📝 .docx</h3>
+        <p>보고서, 제안서, 계획서, 회의록, 이메일 초안</p>
+      </div>
+      <div class="card">
+        <div class="card-tag">PPTX</div>
+        <h3>📊 .pptx</h3>
+        <p>발표 자료, 보고서 슬라이드, 교육 자료, 피치덱</p>
+      </div>
+      <div class="card">
+        <div class="card-tag">EXCEL</div>
+        <h3>📈 .xlsx</h3>
+        <p>데이터 정리, 예산표, 현황판, 비교표</p>
+      </div>
+      <div class="card">
+        <div class="card-tag">PDF</div>
+        <h3>📋 .pdf</h3>
+        <p>최종 보고서, 계약서 초안, 인쇄용 문서</p>
+      </div>
+    </div>
+
+    <h3>문서 생성 명령 예시</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>문서 종류</th><th>명령 예시</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>주간 업무 보고서</td>
+            <td><code>이번 주 업무 내용을 정리해서 주간 보고서 Word 파일로 만들어줘. 항목: 완료, 진행 중, 이슈</code></td>
+          </tr>
+          <tr>
+            <td>경쟁사 분석 PPT</td>
+            <td><code>A사, B사, C사 웹사이트 조사해서 가격·기능·장단점 비교 PPT 10장으로 만들어줘</code></td>
+          </tr>
+          <tr>
+            <td>예산 계획 Excel</td>
+            <td><code>분기별 마케팅 예산 계획표 Excel로 만들어줘. 항목: 광고비, 행사비, 콘텐츠 제작비</code></td>
+          </tr>
+          <tr>
+            <td>회의록 정리</td>
+            <td><code>오늘 회의 내용 [입력]을 회의록 형식 Word로 정리해줘. 날짜, 참석자, 결정사항, 액션아이템 포함</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="info-box">
+      <strong>⚠️ 문서 생성 시 주의사항</strong>
+      문서 초안을 만든 후 반드시 내용을 검토하세요. 통계나 수치가 포함된 경우 실제 데이터와 비교 확인이 필요합니다. Cowork는 초안 생성 도구이며, 최종 검수는 사람이 해야 합니다.
+    </div>
+  </div>
+</section>
+
+<!-- S8 -->
+<section class="section" id="s8">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">08</span>
+      <h2>웹 조사 & 자동화</h2>
+    </div>
+    <p>Cowork는 웹을 직접 검색해 정보를 수집하고, 그 결과를 문서로 정리하거나 Notion에 저장하는 작업을 자동으로 처리할 수 있습니다.</p>
+
+    <h3>웹 조사 명령 패턴</h3>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h4>단순 조사</h4>
+          <pre><code>2026년 AI 스타트업 투자 트렌드 조사해서 요약해줘</code></pre>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h4>비교 분석</h4>
+          <pre><code>Notion, Confluence, Jira 세 제품의 가격·기능·장단점 비교표 만들어줘.
+최신 정보 기준으로 웹에서 찾아줘.</code></pre>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h4>조사 → 문서 자동화</h4>
+          <pre><code>경쟁사 A, B, C의 SNS 계정 (인스타·링크드인) 조사해서
+최근 3개월 콘텐츠 전략 분석 보고서 PPT 로 만들어줘</code></pre>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <h4>조사 → Notion 저장</h4>
+          <pre><code>오늘자 AI 업계 뉴스 5개 찾아서 Notion "뉴스 클리핑" 페이지에 정리해줘.
+각 뉴스마다 제목, 요약, 출처 링크 포함해줘.</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <strong>⚠️ 웹 조사 결과 검증 필수</strong>
+      Claude가 수집한 웹 정보는 최신 내용이 아닐 수 있습니다. 중요한 의사결정에 사용하기 전 반드시 원본 소스를 직접 확인하세요.
+    </div>
+  </div>
+</section>
+
+<!-- S9 -->
+<section class="section" id="s9">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">09</span>
+      <h2>Notion 연동</h2>
+    </div>
+    <p>Cowork는 MCP를 통해 Notion과 직접 연결됩니다. 페이지를 읽고, 새 내용을 작성하고, 데이터베이스에 항목을 추가할 수 있습니다.</p>
+
+    <h3>연동 설정 방법</h3>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h4>Notion MCP 연결</h4>
+          <p>Cowork 설정에서 Notion 커넥터를 활성화하거나 MCP 서버를 추가합니다. Notion 계정 인증이 필요합니다.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h4>연동 확인</h4>
+          <pre><code>내 Notion 워크스페이스에서 "프로젝트 현황" 페이지를 찾아서 내용 요약해줘</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <h3>Notion 활용 명령 예시</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>작업</th><th>명령 예시</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>페이지 내용 읽기</td>
+            <td><code>Notion "Q1 OKR" 페이지 내용 읽고 핵심 목표만 정리해줘</code></td>
+          </tr>
+          <tr>
+            <td>새 페이지 생성</td>
+            <td><code>Notion에 오늘 회의록 페이지 새로 만들어줘. 내용: [회의 내용]</code></td>
+          </tr>
+          <tr>
+            <td>데이터베이스 항목 추가</td>
+            <td><code>Notion "업무 목록" 데이터베이스에 새 태스크 추가해줘. 제목: 보고서 작성, 마감: 3/15, 담당: 나</code></td>
+          </tr>
+          <tr>
+            <td>여러 페이지 일괄 정리</td>
+            <td><code>지난달 회의록 5개 페이지 읽고 액션아이템만 뽑아서 새 요약 페이지 만들어줘</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="info-box teal">
+      <strong>💡 Google Drive도 연동 가능</strong>
+      Cowork는 Google Drive 검색·문서 읽기도 지원합니다. "Google Drive에서 2025 예산 파일 찾아줘" 처럼 사용하세요.
+    </div>
+  </div>
+</section>
+
+<!-- S10 -->
+<section class="section" id="s10">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">10</span>
+      <h2>스킬 & 플러그인</h2>
+    </div>
+    <p><strong>스킬(Skills)</strong>은 반복 작업을 자동화하는 워크플로우입니다. 한 번 만들어두면 이후에는 명령 하나로 전체 흐름이 실행됩니다.</p>
+
+    <div class="card-grid card-grid-2">
+      <div class="card">
+        <div class="card-tag">SKILLS</div>
+        <h3>🧩 스킬 (Skills)</h3>
+        <p>내가 직접 만드는 자동화 레시피. 폴더 정리, 보고서 생성, 뉴스 클리핑 등 반복 업무를 워크플로우로 저장.</p>
+        <code>사용 예: /주간보고서 → 자동 생성</code>
+      </div>
+      <div class="card">
+        <div class="card-tag">PLUGINS</div>
+        <h3>🔌 플러그인</h3>
+        <p>다른 사람이 만든 스킬·도구 모음을 설치하는 방식. Cowork 마켓플레이스에서 검색·설치.</p>
+        <code>마켓에서 "마케팅" 검색 후 설치</code>
+      </div>
+    </div>
+
+    <h3>스킬 활용 예시</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>스킬 이름</th><th>동작</th></tr></thead>
+        <tbody>
+          <tr><td><code>/주간보고서</code></td><td>이번 주 파일·메모 수집 → Word 보고서 자동 생성 → Notion 저장</td></tr>
+          <tr><td><code>/경쟁사조사 [회사명]</code></td><td>웹 검색 → 분석 → PPT 보고서 자동 생성</td></tr>
+          <tr><td><code>/파일정리</code></td><td>Downloads 폴더 스캔 → 연도·종류별 자동 분류</td></tr>
+          <tr><td><code>/뉴스클리핑</code></td><td>키워드 뉴스 검색 → Notion 클리핑 페이지 자동 업데이트</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>스케줄 자동화 설정</h3>
+    <p>스케줄 기능으로 정해진 시간에 자동 실행할 수 있습니다.</p>
+    <pre><code>매주 월요일 오전 9시에 /주간보고서 스킬 실행하도록 스케줄 등록해줘</code></pre>
+  </div>
+</section>
+
+<!-- S11 -->
+<section class="section" id="s11">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">11</span>
+      <h2>실전 시나리오</h2>
+    </div>
+    <p>직군별 실전 활용 사례입니다. 그대로 따라해도 되고, 본인 상황에 맞게 수정하세요.</p>
+
+    <div style="margin-top:20px">
+      <div class="scenario">
+        <div class="scenario-role">📊 마케터<span>시장조사 자동화</span></div>
+        <div class="scenario-req">"경쟁사 A·B·C 웹사이트 조사해서 가격·기능·SNS 전략 비교표 만들고 PPT로 정리해줘"</div>
+        <div class="scenario-result">웹 검색 → 비교 분석 → PPT 자동 생성</div>
+      </div>
+      <div class="scenario">
+        <div class="scenario-role">📋 기획자<span>회의록 & 액션아이템</span></div>
+        <div class="scenario-req">"지난달 회의록 5개 읽고 액션아이템만 추출해서 Notion '할 일' 데이터베이스에 정리해줘"</div>
+        <div class="scenario-result">파일 읽기 → 추출 → Notion 저장</div>
+      </div>
+      <div class="scenario">
+        <div class="scenario-role">🧾 운영팀<span>파일 자동 정리</span></div>
+        <div class="scenario-req">"Downloads 폴더 정리해줘. 연도별·파일 종류별(이미지/문서/영상) 하위 폴더로 자동 분류해줘"</div>
+        <div class="scenario-result">폴더 스캔 → 분류 → 이동 처리</div>
+      </div>
+      <div class="scenario">
+        <div class="scenario-role">📰 콘텐츠팀<span>뉴스 모니터링</span></div>
+        <div class="scenario-req">"AI 관련 오늘자 주요 뉴스 10개 수집해서 한 줄 요약 + 원문 링크 포함해 Notion에 저장해줘"</div>
+        <div class="scenario-result">웹 검색 → 요약 → Notion 자동 저장</div>
+      </div>
+      <div class="scenario">
+        <div class="scenario-role">💼 임원 보좌<span>보고서 자동화</span></div>
+        <div class="scenario-req">"이번 주 프로젝트 현황 파일들 읽고 경영진 보고용 요약 보고서 Word로 만들어줘. 1페이지 분량"</div>
+        <div class="scenario-result">파일 읽기 → 요약 → Word 1페이지 생성</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- S12 -->
+<section class="section" id="s12">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">12</span>
+      <h2>핵심 팁 & 자주 하는 실수</h2>
+    </div>
+
+    <div class="card-grid card-grid-2">
+      <div class="card" style="border-top:2px solid var(--green)">
+        <h3 style="color:var(--green);margin-bottom:16px">✅ 잘 되는 방법</h3>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;font-size:14px;color:var(--text-dim)">
+          <li>→ 파일·폴더 이름을 구체적으로 언급</li>
+          <li>→ 원하는 산출물 형식 명시 (Word, PPT 등)</li>
+          <li>→ 분량·페이지 수 지정 ("1페이지 분량으로")</li>
+          <li>→ 한 번에 하나의 명확한 작업만 요청</li>
+          <li>→ 웹 조사 후 문서화까지 한 번에 지시</li>
+          <li>→ 반복 업무는 스킬로 저장해두기</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:2px solid var(--red)">
+        <h3 style="color:var(--red);margin-bottom:16px">❌ 피해야 할 것</h3>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;font-size:14px;color:var(--text-dim)">
+          <li>→ "다 정리해줘" 처럼 범위 불명확한 지시</li>
+          <li>→ 산출물 형식 미지정 (뭘 만들지 불분명)</li>
+          <li>→ 생성 문서를 검토 없이 그대로 사용</li>
+          <li>→ 민감한 개인정보 폴더를 작업 폴더로 지정</li>
+          <li>→ 웹 조사 결과를 원본 확인 없이 신뢰</li>
+          <li>→ 너무 많은 파일을 한 번에 처리 요청</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="info-box green" style="margin-top:16px">
+      <strong>💡 가장 중요한 습관: 구체적으로 말하기</strong>
+      "보고서 만들어줘" 대신 "이번 주 영업 실적 데이터를 기반으로, 경영진 보고용 1페이지 Word 요약 보고서 만들어줘. 항목: 목표 달성률, 주요 이슈, 다음 주 계획" 처럼 구체적일수록 결과가 좋습니다.
+    </div>
+  </div>
+</section>
+
+<!-- S13 -->
+<section class="section" id="s13">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">13</span>
+      <h2>FAQ</h2>
+    </div>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q">Cowork를 사용하려면 어떤 플랜이 필요한가요?</div>
+        <div class="faq-a">Claude Pro 이상 플랜이 필요합니다 (월 $20). 기본 Free 플랜에서는 Cowork 기능이 제한됩니다. 먼저 claude.ai/download에서 앱을 설치하고 Pro로 업그레이드하세요.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">내 컴퓨터 파일이 Anthropic 서버에 올라가나요?</div>
+        <div class="faq-a">Claude가 파일을 처리할 때 내용이 API를 통해 전송됩니다. 민감한 개인정보(주민등록번호, 금융 정보 등)가 포함된 파일은 작업 폴더에 포함하지 않는 것을 권장합니다. Anthropic의 데이터 처리 정책은 <a href="https://www.anthropic.com/privacy" target="_blank" style="color:var(--teal)">공식 개인정보 처리방침</a>에서 확인하세요.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Claude Code와 Cowork를 함께 사용할 수 있나요?</div>
+        <div class="faq-a">네. 동일한 Claude 계정으로 두 제품을 모두 사용할 수 있습니다. 코딩 작업은 Claude Code, 문서·파일 작업은 Cowork로 나눠 사용하면 효율적입니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Notion 연동이 안 될 때 어떻게 하나요?</div>
+        <div class="faq-a">Cowork 설정에서 Notion MCP 커넥터가 제대로 연결됐는지 확인하세요. Notion API 키가 만료됐거나 권한이 없는 경우 재인증이 필요합니다. "내 Notion 연결 상태 확인해줘"라고 Claude에게 물어보면 현재 연결 상태를 알려줍니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">생성된 문서의 품질이 기대에 못 미치면 어떻게 하나요?</div>
+        <div class="faq-a">더 구체적인 지시를 추가하세요. 예: "좀 더 간결하게", "표 형식으로", "이 부분은 삭제하고", "3번째 단락을 이런 방향으로 수정해줘" 처럼 피드백을 주면 Claude가 즉시 수정합니다. 처음부터 완벽한 결과를 기대하기보다 대화를 통해 다듬어 나가는 것이 효과적입니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">스킬은 어떻게 만드나요?</div>
+        <div class="faq-a">Cowork 스킬 패널에서 "새 스킬 만들기"를 선택하거나, Claude에게 "주간 보고서 자동 생성 스킬 만들어줘"라고 요청하면 Claude가 스킬 파일을 직접 작성해 줍니다. 이후 /스킬이름 으로 실행할 수 있습니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Windows에서도 사용할 수 있나요?</div>
+        <div class="faq-a">네. Claude 데스크탑 앱은 macOS와 Windows 모두 지원합니다. claude.ai/download에서 Windows용 설치 파일을 다운로드하세요.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>Claude Cowork 101 — 비개발자를 위한 완전 가이드 | 2026년 2월 기준</p>
+    <p style="margin-top:8px">
+      <a href="https://claude.ai/download" target="_blank">앱 다운로드</a> ·
+      <a href="claude-code-101.html">Claude Code 101</a> ·
+      <a href="https://www.anthropic.com" target="_blank">Anthropic</a>
+    </p>
+  </div>
+</footer>
+
+<script>
+const themeBtn = document.getElementById('themeBtn');
+let isDark = true;
+themeBtn.addEventListener('click', () => {
+  isDark = !isDark;
+  document.documentElement.setAttribute('data-theme', isDark ? '' : 'light');
+  themeBtn.textContent = isDark ? '🌙' : '☀️';
+});
+
+document.querySelectorAll('.faq-q').forEach(q => {
+  q.addEventListener('click', () => {
+    const item = q.parentElement;
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  });
+});
+
+const sections = document.querySelectorAll('.section[id]');
+const tocItems = document.querySelectorAll('.toc-item');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      tocItems.forEach(item => {
+        item.style.borderColor = '';
+        if (item.getAttribute('href') === '#' + entry.target.id) {
+          item.style.borderColor = 'var(--teal)';
+        }
+      });
+    }
+  });
+}, { threshold: 0.3 });
+sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
