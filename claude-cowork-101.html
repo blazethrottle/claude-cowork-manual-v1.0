@@ -216,9 +216,10 @@ footer a{color:var(--text-dim);text-decoration:underline}
       <a href="#s8" class="toc-item"><span class="toc-num">08</span>웹 조사 & 자동화</a>
       <a href="#s9" class="toc-item"><span class="toc-num">09</span>Notion 연동</a>
       <a href="#s10" class="toc-item"><span class="toc-num">10</span>스킬 & 플러그인</a>
-      <a href="#s11" class="toc-item"><span class="toc-num">11</span>실전 시나리오</a>
-      <a href="#s12" class="toc-item"><span class="toc-num">12</span>핵심 팁 & 실수</a>
-      <a href="#s13" class="toc-item"><span class="toc-num">13</span>FAQ</a>
+      <a href="#s11" class="toc-item"><span class="toc-num">11</span>Scheduled Task 가이드</a>
+      <a href="#s12" class="toc-item"><span class="toc-num">12</span>실전 시나리오</a>
+      <a href="#s13" class="toc-item"><span class="toc-num">13</span>핵심 팁 & 실수</a>
+      <a href="#s14" class="toc-item"><span class="toc-num">14</span>FAQ</a>
     </div>
   </div>
 </section>
@@ -743,6 +744,151 @@ footer a{color:var(--text-dim);text-decoration:underline}
   <div class="container">
     <div class="section-header">
       <span class="section-num">11</span>
+      <h2>Scheduled Task 완전 가이드</h2>
+    </div>
+    <p>
+      Scheduled Task는 Claude Cowork에서 반복 가능한 작업을 <strong>자동화</strong>하거나
+      <strong>특정 시점에 자동 실행</strong>되도록 사전 등록하는 기능입니다.
+      현재 세션의 작업을 독립 실행 가능한 프롬프트로 변환하여 저장하며,
+      수동(On-demand) 또는 주기적(Recurring) 방식으로 실행할 수 있습니다.
+    </p>
+
+    <div class="info-box" style="margin-top:20px">
+      <strong>⚡ 핵심 원칙 — Cold-start 독립 실행</strong><br/>
+      등록된 작업은 이전 대화 맥락 없이 독립적으로 실행됩니다.
+      파일 경로·URL·도구명·성공 기준 등 모든 맥락이 프롬프트 안에 완전히 포함되어야 합니다.
+    </div>
+
+    <!-- 실행 유형 -->
+    <h3 style="margin-top:32px">📌 실행 유형 2가지</h3>
+    <div class="card-grid card-grid-2" style="margin-top:14px">
+      <div class="card">
+        <div class="card-tag">ON-DEMAND</div>
+        <h3>🖱 수동 실행</h3>
+        <p>필요한 시점에 직접 트리거합니다. Cron 스케줄 불필요.</p>
+        <code>예: 특정 보고서 형식 재실행, 일회성 스크립트</code>
+      </div>
+      <div class="card">
+        <div class="card-tag">RECURRING</div>
+        <h3>⏰ 자동 반복</h3>
+        <p>Cron 표현식으로 지정된 시간에 자동 실행됩니다.</p>
+        <code>예: 매일 오전 뉴스 요약, 주간 파일 정리</code>
+      </div>
+    </div>
+
+    <!-- 등록 방법 -->
+    <h3 style="margin-top:32px">📋 등록 방법 — 이렇게 말하면 됩니다</h3>
+    <div class="table-wrap" style="margin-top:14px">
+      <table>
+        <thead><tr><th>원하는 실행 방식</th><th>입력 예시</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>수동 실행으로 저장</td>
+            <td><code>"이 작업을 스케줄 작업으로 저장해줘"</code></td>
+          </tr>
+          <tr>
+            <td>매일 특정 시간 자동 실행</td>
+            <td><code>"매일 오전 9시에 이 작업 자동 실행하도록 등록해줘"</code></td>
+          </tr>
+          <tr>
+            <td>매주 반복</td>
+            <td><code>"매주 월요일 오전 8시에 /주간보고서 실행하도록 스케줄 등록해줘"</code></td>
+          </tr>
+          <tr>
+            <td>평일 매일 반복</td>
+            <td><code>"평일 오후 6시에 업무 정리 작업 반복 등록해줘"</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 처리 과정 -->
+    <h3 style="margin-top:32px">🔄 Claude의 처리 과정</h3>
+    <div class="table-wrap" style="margin-top:14px">
+      <table>
+        <thead><tr><th>단계</th><th>Claude가 하는 일</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1. 세션 분석</strong></td><td>현재 대화의 핵심 작업을 반복 가능한 목표로 정제</td></tr>
+          <tr><td><strong>2. 프롬프트 작성</strong></td><td>파일 경로·URL·도구·성공 기준을 포함한 자립형 실행 지침 생성</td></tr>
+          <tr><td><strong>3. Task 이름 설정</strong></td><td>kebab-case 형식의 이름 지정 (예: <code>daily-news-summary</code>)</td></tr>
+          <tr><td><strong>4. 스케줄 결정</strong></td><td>반복 여부 판단 후 Cron 표현식 지정. 모호하면 확인 요청</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Cron 참조표 -->
+    <h3 style="margin-top:32px">🕐 Cron 표현식 참고표</h3>
+    <div class="info-box" style="margin-top:12px; margin-bottom:16px">
+      <strong>⚠ 시간대 주의:</strong> Cron은 UTC가 아닌 <strong>사용자 로컬 시간 기준</strong>으로 동작합니다. UTC 변환 없이 원하는 시각을 그대로 입력하세요.
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Cron 표현식</th><th>실행 시점</th><th>형식: 분 시 일 월 요일</th></tr></thead>
+        <tbody>
+          <tr><td><code>0 9 * * *</code></td><td>매일 오전 9:00</td><td>0분, 9시, 매일, 매월, 매요일</td></tr>
+          <tr><td><code>0 8 * * 1</code></td><td>매주 월요일 오전 8:00</td><td>요일: 0(일)~6(토)</td></tr>
+          <tr><td><code>0 8 * * 5</code></td><td>매주 금요일 오전 8:00</td><td></td></tr>
+          <tr><td><code>0 18 * * 1-5</code></td><td>평일(월~금) 오후 6:00</td><td>1-5 = 월요일~금요일</td></tr>
+          <tr><td><code>0 10 1 * *</code></td><td>매월 1일 오전 10:00</td><td></td></tr>
+          <tr><td><code>30 7 * * 1,3,5</code></td><td>월·수·금 오전 7:30</td><td>쉼표로 복수 요일 지정</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 활용 예시 -->
+    <h3 style="margin-top:32px">💡 활용 예시</h3>
+    <div class="table-wrap" style="margin-top:14px">
+      <table>
+        <thead><tr><th>Task 이름</th><th>스케줄</th><th>동작</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><code>daily-news-summary</code></td>
+            <td><code>0 8 * * *</code> (매일 8시)</td>
+            <td>키워드 웹 검색 → 요약 → outputs/news/ 에 날짜별 저장</td>
+          </tr>
+          <tr>
+            <td><code>weekly-folder-cleanup</code></td>
+            <td><code>0 9 * * 1</code> (매주 월요일)</td>
+            <td>Downloads 폴더 스캔 → 30일 이상 된 파일 목록 보고서 생성</td>
+          </tr>
+          <tr>
+            <td><code>monthly-report-generator</code></td>
+            <td>On-demand (수동)</td>
+            <td>지정 템플릿으로 월간 실적 Word 보고서 생성</td>
+          </tr>
+          <tr>
+            <td><code>weekly-dep-audit</code></td>
+            <td><code>0 10 * * 5</code> (매주 금요일)</td>
+            <td>package.json outdated 패키지 검사 → 업데이트 권고 목록 생성</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 주의사항 -->
+    <h3 style="margin-top:32px">⚠ 주의사항</h3>
+    <div class="card-grid card-grid-2" style="margin-top:14px">
+      <div class="card" style="border-top:2px solid var(--yellow,#f0a500)">
+        <h3 style="color:var(--yellow,#f0a500)">맥락 의존 작업 주의</h3>
+        <p style="font-size:14px">"위 파일", "방금 한 것" 등의 상대적 참조는 등록 전에 절대 경로나 명확한 기준으로 변환해야 합니다. 스케줄 작업은 이전 대화 없이 실행됩니다.</p>
+      </div>
+      <div class="card" style="border-top:2px solid var(--yellow,#f0a500)">
+        <h3 style="color:var(--yellow,#f0a500)">폴더 마운트 확인</h3>
+        <p style="font-size:14px">작업이 특정 폴더를 읽고 쓰는 경우, 해당 폴더가 Cowork에 마운트된 상태인지 사전 확인이 필요합니다. 미마운트 시 실행 실패합니다.</p>
+      </div>
+    </div>
+    <div class="info-box green" style="margin-top:16px">
+      <strong>✅ 좋은 프롬프트 작성 패턴</strong><br/>
+      목표를 명령형으로 기술 → 입력 파일/URL을 절대 경로로 명시 → 기대 출력물 및 저장 위치 명시 → 실패 시 행동 기술
+    </div>
+  </div>
+</section>
+
+<!-- S12 -->
+<section class="section" id="s12">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">12</span>
       <h2>실전 시나리오</h2>
     </div>
     <p>직군별 실전 활용 사례입니다. 그대로 따라해도 되고, 본인 상황에 맞게 수정하세요.</p>
@@ -777,11 +923,11 @@ footer a{color:var(--text-dim);text-decoration:underline}
   </div>
 </section>
 
-<!-- S12 -->
-<section class="section" id="s12">
+<!-- S13 -->
+<section class="section" id="s13">
   <div class="container">
     <div class="section-header">
-      <span class="section-num">12</span>
+      <span class="section-num">13</span>
       <h2>핵심 팁 & 자주 하는 실수</h2>
     </div>
 
@@ -817,11 +963,11 @@ footer a{color:var(--text-dim);text-decoration:underline}
   </div>
 </section>
 
-<!-- S13 -->
-<section class="section" id="s13">
+<!-- S14 -->
+<section class="section" id="s14">
   <div class="container">
     <div class="section-header">
-      <span class="section-num">13</span>
+      <span class="section-num">14</span>
       <h2>FAQ</h2>
     </div>
 
